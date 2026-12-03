@@ -597,3 +597,81 @@ function renderWizard(){
   }
   if(c.tool === "beat"){
     tool.innerHTML = '<div class="toolBox"><h4>Beat trainer — 110 a minute</h4>' +
+      '<p>Press each compression on the flash. Keep the rhythm steady — it is the pace that saves lives.</p>' +
+      '<div class="beatDot" id="beatDot">110</div>' +
+      '<button class="btn btn-pri" id="beatStart" type="button">Start the beat</button></div>';
+    $("beatStart").addEventListener("click", function(){
+      if(beatOn){ clearInterval(beatTimer); beatOn = false; this.textContent = "Start the beat";
+        $("beatDot").classList.remove("on"); return; }
+      beatOn = true; this.textContent = "Stop the beat";
+      beatTimer = setInterval(function(){
+        beatState = !beatState;
+        var d = $("beatDot"); if(d) d.classList.toggle("on", beatState);
+      }, 545);
+    });
+  }
+  var next = $("wzNext");
+  if(curStep >= c.steps.length){
+    next.textContent = "All steps done — well done"; next.disabled = true;
+  } else {
+    next.textContent = curStep === c.steps.length - 1 ? "Done — finish" : "Done — next step";
+    next.disabled = false;
+  }
+}
+$("wzNext").addEventListener("click", function(){
+  if(!curCond) return;
+  curStep++;
+  S.wiz[curCond.id] = curStep; save();
+  renderWizard();
+});
+$("wzRestart").addEventListener("click", function(){
+  if(!curCond) return;
+  curStep = 0; S.wiz[curCond.id] = 0; save(); renderWizard();
+});
+$("wzClose").addEventListener("click", function(){
+  stopTools(); wizard.classList.remove("open"); curCond = null;
+  $("board").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------------- kit shelf ---------------- */
+var kitList = $("kitList");
+function daysUntil(d){
+  var t = new Date(d + "T00:00:00"); if(isNaN(t)) return null;
+  return Math.round((t - new Date()) / 86400000);
+}
+function renderKit(){
+  kitList.innerHTML = "";
+  KIT.forEach(function(it){
+    var row = document.createElement("div");
+    var exp = S.exp[it.id] || "";
+    var soon = false;
+    if(it.exp && exp){
+      var d = daysUntil(exp);
+      if(d !== null && d <= 90) soon = true;
+    }
+    row.className = "kitRow" + (S.kit[it.id] ? " done" : "") + (soon && S.kit[it.id] ? " exp" : "");
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!S.kit[it.id];
+    cb.setAttribute("aria-label", it.name);
+    cb.addEventListener("change", function(){ S.kit[it.id] = cb.checked; save(); renderKit(); });
+    var nm = document.createElement("div"); nm.className = "nm";
+    nm.innerHTML = "<b></b><span></span>";
+    nm.querySelector("b").textContent = it.name;
+    nm.querySelector("span").textContent = it.note;
+    row.appendChild(cb); row.appendChild(nm);
+    if(it.exp){
+      var dt = document.createElement("input");
+      dt.type = "date"; dt.value = exp; dt.setAttribute("aria-label", "Expiry date for " + it.name);
+      dt.addEventListener("change", function(){ S.exp[it.id] = dt.value; save(); renderKit(); });
+      row.appendChild(dt);
+    }
+    kitList.appendChild(row);
+  });
+  var done = KIT.filter(function(it){ return S.kit[it.id]; }).length;
+  var pct = Math.round(done / KIT.length * 100);
+  $("kitPct").textContent = pct + "%";
+  var arc = $("ringArc");
+  arc.style.strokeDashoffset = String(452.4 * (1 - pct/100));
+  arc.setAttribute("stroke", pct === 100 ? "#5F7A45" : (pct >= 60 ? "#D9A441" : "#C05B2E"));
+  var v = $("kitVerdict"), n = $("kitNote");
+  if(pct === 0){ v.textContent = "Kit not started"; n.textContent = "Tick the things you already have at home. Most homes are missing the same three things."; }
