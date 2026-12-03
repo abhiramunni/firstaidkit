@@ -50,7 +50,8 @@ button{font:inherit;cursor:pointer}
 #emerg .dot{width:10px;height:10px;border-radius:50%;background:#FF6B4A;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,74,.6)}55%{box-shadow:0 0 0 8px rgba(255,107,74,0)}}
 #emerg .lbl{font-weight:700;font-size:14px;letter-spacing:.4px}
-#emerg .sp{flex:1}#emerg a.call{display:inline-flex;align-items:center;gap:6px;background:var(--terra);color:#fff;
+#emerg .sp{flex:1}
+  #emerg a.call{display:inline-flex;align-items:center;gap:6px;background:var(--terra);color:#fff;
   text-decoration:none;font-weight:700;padding:7px 14px;border-radius:99px;font-size:14px}
 #emerg a.call:hover{background:var(--terra-d)}
 #emerg a.call small{font-weight:400;opacity:.85}
@@ -485,7 +486,7 @@ var QUIZ = [
 ["Tilting your head back stops a nosebleed.", false, "It sends blood down the throat. Lean forward and pinch the soft part for 10 minutes."],
 ["For heavy bleeding, press firmly and don’t keep lifting the cloth to check.", true, "Every peek breaks the clot. Press, hold, and add layers on top."],
 ["If someone faints, put something in their mouth so they don’t swallow their tongue.", false, "You cannot swallow your tongue, and objects in the mouth cause choking. Lay them flat and raise the legs."],
-["CPR compressions should be about 100–120 a minute.", true, "Hard, fast and in the middle of the chest — about the beat of the song “Stayin’ Alive”.”],
+["CPR compressions should be about 100–120 a minute.", true, "Hard, fast and in the middle of the chest — about the beat of the song “Stayin’ Alive”."],
 ["You should suck the venom out of a snake bite.", false, "It does not work and puts venom in your mouth. Keep the person still and get to a hospital."]
 ];
 
@@ -798,4 +799,3 @@ $("wipeAll").addEventListener("click", function(){
 </script>
 </body>
 </html>
-
