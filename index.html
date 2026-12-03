@@ -367,3 +367,46 @@ footer p{margin:0 0 14px}
   <div class="wrap">
     <div class="card reveal">
       <h3>Your data stays on your device</h3>
+      <p>Your kit ticks, expiry dates and incident log live only in this browser. Nothing is uploaded anywhere. This app teaches general first aid — it is not a substitute for medical care. When in doubt, call 108 or 112.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="copySummary" type="button">Copy my kit summary</button>
+        <button class="btn btn-ghost" id="wipeAll" type="button">Erase everything &amp; start over</button>
+      </div>
+      <p class="muted" id="copyMsg" style="margin-top:12px"></p>
+    </div>
+    <p class="muted" style="margin-top:18px">FirstAidKit — a first-aid companion for an Indian home. Steps follow widely used first-aid guidance (Indian Red Cross / St John Ambulance style). Your doctor, your pharmacist and the emergency services are the final word.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var KEY = "firstaidkit-v1";
+
+/* ---------------- data (hand-checked 3 Dec 2026) ---------------- */
+var CONDITIONS = [
+{id:"bleeding", mono:"BL", name:"Heavy bleeding", sev:"now", sevLabel:"Act now",
+ tag:"A cut that will not stop bleeding on its own.",
+ steps:[
+  ["Press firmly on the wound with a clean cloth or pad — use your hand if you have nothing else.","Pressure is what stops bleeding. Keep it steady."],
+  ["Keep pressing. Do not lift the cloth to peek.","Every peek breaks the clot and restarts the bleeding."],
+  ["If blood soaks through, add more cloth on top.","Do not take the first layer off."],
+  ["Raise the injured part above the heart if you can, and keep the person still and warm.","Movement and cold both make bleeding worse."],
+  ["If it has not slowed in 10 minutes, or the cut is deep or on the face, call 108 now.","Deep cuts may need stitches or a hospital visit."]],
+ warn:"Do NOT pull out an object stuck in the wound — press around it and call 108. Do NOT use a tourniquet unless you have been trained."},
+{id:"burns", mono:"BU", name:"Burns & scalds", sev:"now", sevLabel:"Act now", tool:"burn",
+ tag:"Hot water, oil, steam or a hot surface.",
+ steps:[
+  ["Cool the burn under clean, cool running water — not ice, not ice water.","Cooling stops the burn getting deeper."],
+  ["Keep cooling for at least 10 minutes. Use the timer below.","Ten minutes feels long — it is the minimum that works."],
+  ["Gently remove rings, watches or tight clothing near the burn before it swells.","Never peel off anything stuck to the skin."],
+  ["Cover loosely with cling film or a clean, non-fluffy cloth.","Do not wrap it tight, and do not use cotton wool."],
+  ["Do NOT pop blisters, and do NOT put butter, toothpaste or oil on a burn.","They trap heat and invite infection."]],
+ warn:"Call 108 for burns bigger than the person’s palm, on the face, hands or genitals, or if the skin is white, charred or numb."},
+{id:"choking", mono:"CH", name:"Choking", sev:"now", sevLabel:"Act now",
+ tag:"Food or an object stuck in the throat.",
+ steps:[
+  ["If they can cough or speak, encourage coughing.","Do not hit their back yet — a cough is stronger than your hand."],
+  ["If they cannot breathe, cough or speak: give 5 sharp back blows between the shoulder blades.","Use the heel of your hand, with the person leaning forward."],
+  ["Then 5 abdominal thrusts: fist above the belly button, quick inward-and-up pulls.","Each thrust should be a sharp squeeze, not a slow push."],
