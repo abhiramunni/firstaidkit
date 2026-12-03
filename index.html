@@ -232,3 +232,73 @@ footer p{margin:0 0 14px}
 </div>
 
 <!-- hero -->
+<header class="hero">
+  <div class="ph"><img src="firstaidkit-hero.webp" alt="An open home first-aid kit with bandages, antiseptic and scissors in warm morning light"></div>
+  <div class="wrap">
+    <div class="kicker">For every Indian home · No account · Works offline after first load</div>
+    <h1>First aid, when seconds count.</h1>
+    <p class="lede">Tap what’s happening and follow calm, step-by-step help — no jargon, no panic. Then check your kit is stocked before the next time you need it.</p>
+    <div class="heroStats">
+      <div class="stat"><b>8</b><span>emergencies covered</span></div>
+      <div class="stat"><b>14</b><span>items in your kit</span></div>
+      <div class="stat"><b>112</b><span>one number for help</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 01 triage board -->
+<section id="triage">
+  <div class="secHead"><span class="secNo">01 · TRIAGE</span><h2>What’s happening?</h2></div>
+  <p class="secSub">Tap the closest match. You’ll get short steps in order — do them one at a time. If the person isn’t breathing, or bleeding won’t stop, call 108 or 112 first.</p>
+  <div class="board" id="board"></div>
+
+  <div class="card reveal" id="wizard" aria-live="polite">
+    <div class="wzHead">
+      <div>
+        <h3 id="wzTitle">—</h3>
+        <div class="muted" id="wzSub">—</div>
+      </div>
+      <span class="sev sev-now" id="wzSev">—</span>
+    </div>
+    <div class="wzBody">
+      <ol id="wzSteps"></ol>
+      <div id="wzWarn"></div>
+      <div id="wzTool"></div>
+      <div class="wzBtns">
+        <button class="btn btn-pri" id="wzNext" type="button">Done — next step</button>
+        <button class="btn btn-ghost" id="wzRestart" type="button">Start over</button>
+        <button class="btn btn-ghost" id="wzClose" type="button">Back to board</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 kit shelf -->
+<section id="kit">
+  <div class="secHead"><span class="secNo">02 · YOUR KIT</span><h2>Is your kit ready?</h2></div>
+  <p class="secSub">Fourteen things every home kit should hold. Tick what you have, add the expiry date where it matters — the ring tells you how ready you really are.</p>
+  <div class="kitGrid">
+    <div class="card reveal"><div class="kitList" id="kitList"></div></div>
+    <div class="card reveal ringBox">
+      <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+        <circle cx="85" cy="85" r="72" fill="none" stroke="#EFE3CC" stroke-width="14"/>
+        <circle id="ringArc" cx="85" cy="85" r="72" fill="none" stroke="#C05B2E" stroke-width="14"
+          stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+      </svg>
+      <div class="pct" id="kitPct">0%</div>
+      <h3 id="kitVerdict">Kit not started</h3>
+      <p id="kitNote">Tick the things you already have at home. Most homes are missing the same three things.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 incident log -->
+<section id="log">
+  <div class="secHead"><span class="secNo">03 · INCIDENT LOG</span><h2>What happened, when</h2></div>
+  <p class="secSub">A short note after the fact helps a doctor — and helps you remember what worked. Everything stays on this device.</p>
+  <div class="card reveal">
+    <div class="logForm">
+      <input id="logWhat" type="text" placeholder="What happened? e.g. Small cut while chopping onions" maxlength="120" aria-label="What happened">
+      <input id="logWhen" type="date" aria-label="Date">
