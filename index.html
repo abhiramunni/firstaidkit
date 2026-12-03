@@ -153,3 +153,82 @@ section{padding:52px 0 8px}
   padding:11px 12px;font:inherit;font-size:15px;background:#fff}
 #logList{list-style:none;margin:0;padding:6px 20px 18px}
 #logList li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+#logList li:first-child{border-top:0}
+#logList .when{flex:0 0 auto;font-size:13px;color:var(--ink2);background:var(--cream);border:1px solid var(--line);
+  border-radius:8px;padding:4px 9px}
+#logList .what{flex:1}
+#logList .what b{display:block;font-size:15.5px}
+#logList .what span{font-size:13.5px;color:var(--ink2)}
+#logList .del{background:none;border:0;color:var(--red);font-size:14px}
+.empty{color:var(--ink2);font-size:14.5px;padding:4px 20px 18px}
+/* quiz */
+.quizBox{padding:22px 24px}
+.quizQ{font-size:19px;font-family:Georgia,serif;margin:0 0 14px}
+.quizBtns{display:flex;gap:10px}
+.quizBtns .btn{flex:1}
+.quizBtns .btn.sel-true{background:var(--ok);color:#fff;border-color:var(--ok)}
+.quizBtns .btn.sel-false{background:var(--red);color:#fff;border-color:var(--red)}
+#quizFeed{margin:14px 0 0;font-size:15px;min-height:24px}
+#quizFeed.good{color:var(--ok);font-weight:700}
+#quizFeed.bad{color:var(--red);font-weight:700}
+.quizMeta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px}
+.quizMeta .score{font-weight:700}
+/* guides */
+.guideGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.guide{padding:20px}
+.guide h3{margin:0 0 6px;font-size:19px}
+.guide p{margin:0;color:var(--ink2);font-size:14.5px}
+.guide details{margin-top:10px}
+.guide summary{cursor:pointer;color:var(--terra);font-weight:700;font-size:14px}
+.guide .more{margin-top:8px;font-size:14.5px;color:var(--ink)}
+/* helplines */
+.helpTable{width:100%;border-collapse:collapse}
+.helpTable td{padding:13px 20px;border-top:1px solid var(--line);font-size:15px}
+.helpTable tr:first-child td{border-top:0}
+.helpTable td.num{font-weight:700;font-size:18px;white-space:nowrap}
+.helpTable td.num a{color:var(--terra);text-decoration:none}
+.helpTable td small{display:block;color:var(--ink2);font-size:13px}
+/* flatlay band */
+.band{margin:44px 0 0;position:relative;overflow:hidden;border-radius:22px}
+.band img{width:100%;height:300px;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.band .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 26px 22px;color:#FBF3E2;
+  background:linear-gradient(180deg,transparent,rgba(43,33,24,.85))}
+.band .cap h3{margin:0 0 4px;font-size:24px}
+.band .cap p{margin:0;font-size:15px;color:#EFE4CF}
+/* settings/footer */
+footer{padding:44px 0 60px;color:var(--ink2);font-size:14px}
+footer .card{padding:22px 24px}
+footer h3{color:var(--ink);margin:0 0 6px;font-size:20px}
+footer p{margin:0 0 14px}
+.muted{font-size:13px;color:var(--ink2)}
+@media(max-width:640px){
+  #emerg .note{display:none}
+  .hero .wrap{padding:56px 20px 44px}
+  section{padding:40px 0 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- cinematic intro -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="cross" aria-hidden="true"></div>
+  <h1><span>First</span><span>Aid</span><span>Kit</span></h1>
+  <p>Calm, clear help for the moments that can’t wait.</p>
+  <div id="introBar"><i></i></div>
+  <button id="introSkip" type="button">Skip intro</button>
+</div>
+
+<!-- emergency strip -->
+<div id="emerg">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="lbl">Emergency?</span>
+    <span class="note">Call first — then open the steps below.</span>
+    <span class="sp"></span>
+    <a class="call" href="tel:112">112 <small>all emergencies</small></a>
+    <a class="call" href="tel:108">108 <small>ambulance</small></a>
+  </div>
+</div>
+
+<!-- hero -->
