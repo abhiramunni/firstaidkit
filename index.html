@@ -527,3 +527,73 @@ var board = $("board"), wizard = $("wizard"), curCond = null, curStep = 0;
 var burnTimer = null, burnLeft = 600, burnRunning = false;
 var beatTimer = null, beatOn = false, beatState = false;
 
+function stopTools(){
+  if(burnTimer){ clearInterval(burnTimer); burnTimer = null; } burnRunning = false;
+  if(beatTimer){ clearInterval(beatTimer); beatTimer = null; } beatOn = false;
+}
+function sevClass(s){ return s === "now" ? "sev-now" : (s === "soon" ? "sev-soon" : "sev-calm"); }
+
+CONDITIONS.forEach(function(c){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "cond reveal";
+  b.innerHTML = '<span class="sev '+sevClass(c.sev)+'">'+c.sevLabel+'</span>' +
+    '<span class="mono">'+c.mono+'</span><h3>'+c.name+'</h3><p>'+c.tag+'</p><span class="go">Open the steps →</span>';
+  b.addEventListener("click", function(){ openWizard(c.id); });
+  board.appendChild(b);
+  if(io) io.observe(b); else b.classList.add("in");
+});
+
+function openWizard(id){
+  stopTools();
+  curCond = CONDITIONS.filter(function(c){ return c.id === id; })[0];
+  curStep = S.wiz[id] || 0;
+  if(curStep >= curCond.steps.length) curStep = 0;
+  renderWizard();
+  wizard.classList.add("open");
+  wizard.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function renderWizard(){
+  var c = curCond;
+  $("wzTitle").textContent = c.name;
+  $("wzSub").textContent = c.tag;
+  var sev = $("wzSev"); sev.textContent = c.sevLabel; sev.className = "sev " + sevClass(c.sev);
+  var ol = $("wzSteps"); ol.innerHTML = "";
+  c.steps.forEach(function(st, i){
+    var li = document.createElement("li");
+    li.className = i < curStep ? "done" : (i === curStep ? "cur" : "");
+    li.innerHTML = '<span class="n">'+(i < curStep ? "✓" : (i+1))+'</span>' +
+      '<span class="t">'+st[0]+'<small>'+st[1]+'</small></span>';
+    ol.appendChild(li);
+  });
+  $("wzWarn").innerHTML = "<b>Do NOT:</b> " + c.warn;
+  var tool = $("wzTool"); tool.innerHTML = "";
+  if(c.tool === "burn"){
+    tool.innerHTML = '<div class="toolBox"><h4>Cooling timer — 10 minutes</h4>' +
+      '<p>Start it when the water starts running. Keep the burn under the tap until it ends.</p>' +
+      '<div class="bigTime" id="burnTime">10:00</div>' +
+      '<div class="wzBtns"><button class="btn btn-pri" id="burnStart" type="button">Start cooling</button>' +
+      '<button class="btn btn-ghost" id="burnReset" type="button">Reset</button></div>' +
+      '<p id="burnMsg" style="margin:12px 0 0;font-weight:700"></p></div>';
+    burnLeft = 600;
+    $("burnStart").addEventListener("click", function(){
+      if(burnRunning){ clearInterval(burnTimer); burnRunning = false; this.textContent = "Resume cooling"; return; }
+      burnRunning = true; this.textContent = "Pause";
+      burnTimer = setInterval(function(){
+        burnLeft--;
+        var m = Math.floor(burnLeft/60), s = burnLeft%60;
+        $("burnTime").textContent = m + ":" + (s<10?"0":"") + s;
+        if(burnLeft <= 0){
+          clearInterval(burnTimer); burnRunning = false;
+          $("burnMsg").textContent = "Cooling done — move to the next step.";
+          $("burnStart").textContent = "Start cooling"; $("burnStart").disabled = true;
+        }
+      }, 1000);
+    });
+    $("burnReset").addEventListener("click", function(){
+      clearInterval(burnTimer); burnRunning = false; burnLeft = 600;
+      $("burnTime").textContent = "10:00"; $("burnMsg").textContent = "";
+      var bs = $("burnStart"); bs.textContent = "Start cooling"; bs.disabled = false;
+    });
+  }
+  if(c.tool === "beat"){
+    tool.innerHTML = '<div class="toolBox"><h4>Beat trainer — 110 a minute</h4>' +
