@@ -101,3 +101,55 @@ section{padding:52px 0 8px}
 #wizard .wzHead{padding:22px 24px 0;display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 #wizard .wzHead h3{margin:0;font-size:26px}
 #wizard .wzHead .sev{position:static}
+#wizard .wzBody{padding:6px 24px 24px}
+#wzSteps{list-style:none;margin:18px 0;padding:0}
+#wzSteps li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+#wzSteps li:first-child{border-top:0}
+#wzSteps .n{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--bronze);color:var(--bronze);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+#wzSteps li.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+#wzSteps li.done .t{color:var(--ink2);text-decoration:line-through;text-decoration-thickness:1px}
+#wzSteps li.cur .n{background:var(--terra);border-color:var(--terra);color:#fff}
+#wzSteps .t{font-size:16.5px}
+#wzSteps .t small{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px;text-decoration:none}
+#wzWarn{margin:14px 0 0;background:#FBE9E2;border:1px solid #F0C4B4;color:#7C2A18;border-radius:12px;
+  padding:12px 16px;font-size:14.5px}
+#wzWarn b{color:#7C2A18}
+.wzBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px}
+.btn-pri{background:var(--terra);color:#fff}
+.btn-pri:hover{background:var(--terra-d)}
+.btn-ghost{background:transparent;border:1.5px solid var(--bronze);color:var(--ink)}
+.btn-ghost:hover{background:var(--cream)}
+/* burn timer + beat trainer */
+.toolBox{margin-top:16px;background:var(--cream);border:1px dashed var(--bronze);border-radius:14px;padding:16px 18px}
+.toolBox h4{margin:0 0 4px;font-size:17px}
+.toolBox p{margin:0 0 12px;color:var(--ink2);font-size:14px}
+.bigTime{font-family:Georgia,serif;font-size:44px;font-weight:700;line-height:1}
+.beatDot{width:54px;height:54px;border-radius:50%;background:var(--terra);margin:6px 0 12px;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;transition:transform .12s,background .12s}
+.beatDot.on{transform:scale(1.25);background:var(--gold)}
+/* kit shelf */
+.kitGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:760px){.kitGrid{grid-template-columns:1fr}}
+.kitList{padding:8px 20px 14px}
+.kitRow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.kitRow:first-child{border-top:0}
+.kitRow input[type=checkbox]{width:22px;height:22px;accent-color:var(--terra);flex:0 0 auto}
+.kitRow .nm{flex:1}
+.kitRow .nm b{font-size:15.5px;display:block}
+.kitRow .nm span{font-size:13px;color:var(--ink2)}
+.kitRow input[type=date]{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;background:#fff}
+.kitRow.exp .nm b::after{content:" · expires soon";color:var(--red);font-size:12.5px}
+.kitRow.done .nm b{color:var(--ink2)}
+.ringBox{padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringBox svg{transform:rotate(-90deg)}
+.ringBox .pct{font-family:Georgia,serif;font-size:40px;font-weight:700;margin-top:-96px;margin-bottom:34px}
+.ringBox h3{margin:0 0 6px;font-size:21px}
+.ringBox p{margin:0;color:var(--ink2);font-size:14.5px;max-width:280px}
+/* log */
+.logForm{display:flex;gap:10px;flex-wrap:wrap;padding:18px 20px 6px}
+.logForm input,.logForm select{flex:1;min-width:150px;border:1px solid var(--line);border-radius:10px;
+  padding:11px 12px;font:inherit;font-size:15px;background:#fff}
+#logList{list-style:none;margin:0;padding:6px 20px 18px}
+#logList li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
