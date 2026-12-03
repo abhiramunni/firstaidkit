@@ -475,3 +475,55 @@ var GUIDES = [
 ["The recovery position","If someone is unconscious but breathing, roll them onto their side: nearest arm up, far knee up, roll them towards you, then tilt the head back so the airway stays open. Stay with them and check breathing every minute. Never leave an unconscious person on their back — they can choke on their own tongue or vomit."],
 ["When to call 108 vs 112","112 is the single number for police, fire and ambulance anywhere in India. 108 is the ambulance service in most states. In a medical emergency either works — call the one you remember. If you are unsure whether it is an emergency, call anyway: the operator will tell you."],
 ["What goes in a home kit","The 14 items in section 02 cover the common home injuries: cuts, burns, sprains, fever and dehydration. Add any medicine your family actually uses, and a printed card with your doctor’s number and each person’s allergies. Check the kit every six months."],
+["Expiry dates matter","Antiseptic, gauze, gloves and tablets all expire — and expired does not mean harmless, it means unreliable. When you add an expiry date above, the app flags it 90 days early. Replace first, throw the old one away."],
+["Kids & first aid","Children are not small adults: use child CPR (one hand, gentler compressions) for children over 1, and never give adult doses of medicine without checking the pack. Teach children their full address and 112 — the one number they will always remember."],
+["After the emergency","Once the bleeding stops or the ambulance leaves, the job is not done. Write down what happened in the log above, watch the injury for 48 hours for redness, swelling or fever, and see a doctor if it gets worse instead of better."]
+];
+
+var QUIZ = [
+["You should put butter on a burn.", false, "Butter traps heat and can infect the burn. Cool running water is the only first step."],
+["Tilting your head back stops a nosebleed.", false, "It sends blood down the throat. Lean forward and pinch the soft part for 10 minutes."],
+["For heavy bleeding, press firmly and don’t keep lifting the cloth to check.", true, "Every peek breaks the clot. Press, hold, and add layers on top."],
+["If someone faints, put something in their mouth so they don’t swallow their tongue.", false, "You cannot swallow your tongue, and objects in the mouth cause choking. Lay them flat and raise the legs."],
+["CPR compressions should be about 100–120 a minute.", true, "Hard, fast and in the middle of the chest — about the beat of the song “Stayin’ Alive”.”],
+["You should suck the venom out of a snake bite.", false, "It does not work and puts venom in your mouth. Keep the person still and get to a hospital."]
+];
+
+/* ---------------- state ---------------- */
+function seed(){
+  return {
+    visited:false,
+    kit:{plasters:true, gauze:true, rolled:true, crepe:false, antiseptic:true, cotton:true,
+      scissors:true, tweezers:false, thermo:true, torch:false, gloves:true, sling:false,
+      paracetamol:false, ors:true},
+    exp:{gauze:"2027-06-30", antiseptic:"2027-03-31", gloves:"2026-12-31", ors:"2027-09-30"},
+    log:[{when:"2026-11-29", what:"Small cut while chopping onions", note:"Washed, antiseptic, plaster. Healed in 3 days."}],
+    quizBest:null, wiz:{}
+  };
+}
+var S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); }
+catch(e){ S = seed(); }
+if(!S.kit) S = seed();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------------- intro ---------------- */
+var intro = $("intro");
+function hideIntro(){ intro.classList.add("hide"); S.visited = true; save(); }
+$("introSkip").addEventListener("click", hideIntro);
+intro.addEventListener("click", function(e){ if(e.target === intro) hideIntro(); });
+setTimeout(hideIntro, S.visited ? 700 : 4200);
+
+/* ---------------- reveal on scroll ---------------- */
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+},{threshold:.12}) : null;
+document.querySelectorAll(".reveal").forEach(function(el){
+  if(io) io.observe(el); else el.classList.add("in");
+});
+
+/* ---------------- triage board + wizard ---------------- */
+var board = $("board"), wizard = $("wizard"), curCond = null, curStep = 0;
+var burnTimer = null, burnLeft = 600, burnRunning = false;
+var beatTimer = null, beatOn = false, beatState = false;
+
