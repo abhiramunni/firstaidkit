@@ -741,3 +741,61 @@ function answerQuiz(val){
   $("quizScore").textContent = "Question " + (qIdx+1) + " of 6 · " + qCorrect + " correct";
   if(qIdx === QUIZ.length - 1){
     if(S.quizBest === null || qCorrect > S.quizBest){ S.quizBest = qCorrect; save(); }
+    $("quizNext").textContent = "Play again"; $("quizNext").style.display = "inline-block";
+  } else {
+    $("quizNext").textContent = "Next question"; $("quizNext").style.display = "inline-block";
+  }
+  renderQuizBest();
+}
+function renderQuizBest(){
+  $("quizBest").textContent = S.quizBest === null ? "Best so far: —" : "Best so far: " + S.quizBest + " / 6";
+}
+$("quizTrue").addEventListener("click", function(){ answerQuiz(true); });
+$("quizFalse").addEventListener("click", function(){ answerQuiz(false); });
+$("quizNext").addEventListener("click", function(){
+  if(qIdx === QUIZ.length - 1){ qIdx = 0; qCorrect = 0; }
+  else qIdx++;
+  renderQuiz();
+});
+renderQuiz();
+
+/* ---------------- guides ---------------- */
+var gg = $("guideGrid");
+GUIDES.forEach(function(g){
+  var d = document.createElement("div");
+  d.className = "card reveal guide";
+  var h = document.createElement("h3"); h.textContent = g[0];
+  var p = document.createElement("p"); p.textContent = g[1].split(". ")[0] + ".";
+  var det = document.createElement("details");
+  var sum = document.createElement("summary"); sum.textContent = "Read the short version";
+  var more = document.createElement("div"); more.className = "more"; more.textContent = g[1];
+  det.appendChild(sum); det.appendChild(more);
+  d.appendChild(h); d.appendChild(p); d.appendChild(det);
+  gg.appendChild(d);
+  if(io) io.observe(d); else d.classList.add("in");
+});
+
+/* ---------------- settings ---------------- */
+$("copySummary").addEventListener("click", function(){
+  var done = KIT.filter(function(it){ return S.kit[it.id]; }).length;
+  var missing = KIT.filter(function(it){ return !S.kit[it.id]; }).map(function(it){ return it.name; });
+  var txt = "My first-aid kit — " + done + " of 14 stocked (" + Math.round(done/14*100) + "%).\n" +
+    (missing.length ? "Still missing: " + missing.join("; ") + ".\n" : "Kit complete.\n") +
+    "Emergency: 112 (all emergencies), 108 (ambulance). Incidents logged: " + S.log.length + ".";
+  function done2(msg){ $("copyMsg").textContent = msg; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done2("Copied — paste it into a message or a note."); },
+      function(){ done2("Copy did not work in this browser — the summary is on screen above."); });
+  } else { done2("Copy is not available in this browser."); }
+});
+$("wipeAll").addEventListener("click", function(){
+  if(window.confirm("Erase your kit ticks, expiry dates and log, and start over?")){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+});
+})();
+</script>
+</body>
+</html>
+
