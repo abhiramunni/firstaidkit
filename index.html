@@ -302,3 +302,68 @@ footer p{margin:0 0 14px}
     <div class="logForm">
       <input id="logWhat" type="text" placeholder="What happened? e.g. Small cut while chopping onions" maxlength="120" aria-label="What happened">
       <input id="logWhen" type="date" aria-label="Date">
+      <input id="logNote" type="text" placeholder="What you did / how it healed" maxlength="140" aria-label="Notes">
+      <button class="btn btn-pri" id="logAdd" type="button">Add to log</button>
+    </div>
+    <ul id="logList"></ul>
+    <p class="empty" id="logEmpty" style="display:none">No incidents logged yet — good. The sample below shows how it looks.</p>
+  </div>
+</section>
+
+<!-- 04 myth quiz -->
+<section id="quiz">
+  <div class="secHead"><span class="secNo">04 · MYTH QUIZ</span><h2>True or false? Six first-aid myths</h2></div>
+  <p class="secSub">Most of what people “know” about first aid is wrong — and the wrong move can make things worse. Six quick questions.</p>
+  <div class="card reveal quizBox">
+    <p class="quizQ" id="quizQ">—</p>
+    <div class="quizBtns">
+      <button class="btn btn-ghost" id="quizTrue" type="button">True</button>
+      <button class="btn btn-ghost" id="quizFalse" type="button">False</button>
+    </div>
+    <p id="quizFeed"></p>
+    <div class="quizMeta">
+      <span class="score" id="quizScore">Question 1 of 6 · 0 correct</span>
+      <button class="btn btn-ghost" id="quizNext" type="button" style="display:none">Next question</button>
+      <span class="muted" id="quizBest"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 guides -->
+<section id="guides">
+  <div class="secHead"><span class="secNo">05 · KNOW BEFORE IT HAPPENS</span><h2>Six things worth knowing</h2></div>
+  <p class="secSub">Two-minute reads. The time to learn these is now — not with a bleeding finger in one hand and a phone in the other.</p>
+  <div class="guideGrid" id="guideGrid"></div>
+</section>
+
+<!-- 06 helplines -->
+<section id="help">
+  <div class="secHead"><span class="secNo">06 · NUMBERS THAT MATTER</span><h2>Save these before you need them</h2></div>
+  <p class="secSub">Tap a number to call. 112 works from any phone in India — even without balance or SIM in most cases.</p>
+  <div class="card reveal">
+    <table class="helpTable">
+      <tr><td class="num"><a href="tel:112">112</a></td><td>National emergency number<small>Police, fire and ambulance — one number, any phone</small></td></tr>
+      <tr><td class="num"><a href="tel:108">108</a></td><td>Ambulance<small>Free emergency ambulance in most states</small></td></tr>
+      <tr><td class="num"><a href="tel:102">102</a></td><td>Ambulance — pregnancy &amp; general<small>Free ambulance service in several states</small></td></tr>
+      <tr><td class="num"><a href="tel:1098">1098</a></td><td>Child helpline<small>24×7, for any child in danger or distress</small></td></tr>
+      <tr><td class="num"><a href="tel:181">181</a></td><td>Women helpline<small>24×7 support for women in distress</small></td></tr>
+      <tr><td class="num"><a href="tel:01126593677">011-26593677</a></td><td>Poison centre — AIIMS, Delhi<small>Advice if someone swallows medicine, chemicals or a plant</small></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- flatlay band -->
+<div class="band reveal">
+  <img src="firstaidkit-flatlay.webp" alt="First-aid supplies laid out on cream linen — bandages, plasters, antiseptic, scissors, thermometer and torch">
+  <div class="cap">
+    <h3>The quiet infrastructure of safety</h3>
+    <p>A stocked kit, a charged phone, and knowing the steps. That is the whole system.</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="card reveal">
+      <h3>Your data stays on your device</h3>
