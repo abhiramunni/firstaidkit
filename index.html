@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirstAidKit — First Aid, When Seconds Count</title>
+<meta name="description" content="A calm first-aid companion for Indian homes: step-by-step help for bleeding, burns, choking and more, a kit checklist with expiry dates, and the numbers that matter.">
+<style>
+:root{
+  --paper:#F7F1E6; --paper2:#FFFDF7; --ink:#2B2118; --ink2:#6B5B49;
+  --bronze:#B07D4A; --terra:#C05B2E; --terra-d:#9E4520; --gold:#D9A441;
+  --cream:#FBF6EC; --line:#E5D9C3; --ok:#5F7A45; --red:#B3402A;
+  --shadow:0 10px 30px rgba(43,33,24,.10); --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15}
+img{max-width:100%;display:block}
+a{color:var(--terra)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#2B2118,#4A2E1B 55%,#7A4A22);
+  color:#FBF3E2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  transition:opacity .6s ease,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .cross{width:84px;height:84px;border-radius:22px;background:var(--terra);position:relative;
+  box-shadow:0 0 0 10px rgba(217,164,65,.25),0 18px 40px rgba(0,0,0,.35);animation:crossIn .8s cubic-bezier(.2,.9,.3,1.3) both}
+#intro .cross::before,#intro .cross::after{content:"";position:absolute;background:#FFF7EA;border-radius:4px;left:50%;top:50%}
+#intro .cross::before{width:46px;height:16px;transform:translate(-50%,-50%)}
+#intro .cross::after{width:16px;height:46px;transform:translate(-50%,-50%)}
+@keyframes crossIn{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#intro h1{font-size:clamp(38px,7vw,64px);margin:26px 0 6px;letter-spacing:.5px}
+#intro h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:rise .6s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#intro p{margin:0 0 26px;font-size:17px;color:#EADFC8;opacity:0;animation:rise .6s .5s ease forwards}
+#introBar{width:min(280px,70vw);height:6px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+#introBar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+#introSkip{margin-top:22px;background:none;border:1px solid rgba(255,255,255,.45);color:#FBF3E2;
+  padding:9px 20px;border-radius:99px;font-size:14px}
+#introSkip:hover{background:rgba(255,255,255,.12)}
+/* ---------- emergency strip ---------- */
+#emerg{position:sticky;top:0;z-index:50;background:#3A1F14;color:#FBF3E2;
+  box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#emerg .wrap{display:flex;align-items:center;gap:10px;padding:9px 20px;flex-wrap:wrap}
+#emerg .dot{width:10px;height:10px;border-radius:50%;background:#FF6B4A;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,74,.6)}55%{box-shadow:0 0 0 8px rgba(255,107,74,0)}}
+#emerg .lbl{font-weight:700;font-size:14px;letter-spacing:.4px}
+#emerg .sp{flex:1}
