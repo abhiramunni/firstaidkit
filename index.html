@@ -675,3 +675,69 @@ function renderKit(){
   arc.setAttribute("stroke", pct === 100 ? "#5F7A45" : (pct >= 60 ? "#D9A441" : "#C05B2E"));
   var v = $("kitVerdict"), n = $("kitNote");
   if(pct === 0){ v.textContent = "Kit not started"; n.textContent = "Tick the things you already have at home. Most homes are missing the same three things."; }
+  else if(pct < 50){ v.textContent = "Getting there"; n.textContent = done + " of 14 stocked. Start with plasters, antiseptic and gloves — they cover most home injuries."; }
+  else if(pct < 80){ v.textContent = "Nearly ready"; n.textContent = done + " of 14 stocked. A torch and a triangular bandage are the two most-forgotten items."; }
+  else if(pct < 100){ v.textContent = "Almost there"; n.textContent = done + " of 14 stocked. Check the expiry dates — that is usually what is left."; }
+  else { v.textContent = "Ready for anything"; n.textContent = "All 14 stocked. Check it again in six months, and after every use."; }
+}
+renderKit();
+
+/* ---------------- incident log ---------------- */
+function fmtDate(d){
+  if(!d) return "";
+  var p = d.split("-");
+  if(p.length !== 3) return d;
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return parseInt(p[2],10) + " " + months[parseInt(p[1],10)-1] + " " + p[0];
+}
+function renderLog(){
+  var ul = $("logList"); ul.innerHTML = "";
+  $("logEmpty").style.display = S.log.length ? "none" : "block";
+  S.log.forEach(function(en, i){
+    var li = document.createElement("li");
+    var w = document.createElement("span"); w.className = "when"; w.textContent = fmtDate(en.when);
+    var what = document.createElement("div"); what.className = "what";
+    var b = document.createElement("b"); b.textContent = en.what;
+    var s = document.createElement("span"); s.textContent = en.note || "";
+    what.appendChild(b); what.appendChild(s);
+    var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "Remove";
+    del.setAttribute("aria-label", "Remove log entry");
+    del.addEventListener("click", function(){ S.log.splice(i,1); save(); renderLog(); });
+    li.appendChild(w); li.appendChild(what); li.appendChild(del);
+    ul.appendChild(li);
+  });
+}
+renderLog();
+$("logWhen").value = "2026-12-03";
+$("logAdd").addEventListener("click", function(){
+  var what = $("logWhat").value.trim();
+  if(!what){ $("logWhat").focus(); return; }
+  S.log.unshift({when: $("logWhen").value || "2026-12-03", what: what, note: $("logNote").value.trim()});
+  save(); renderLog();
+  $("logWhat").value = ""; $("logNote").value = "";
+});
+
+/* ---------------- myth quiz ---------------- */
+var qIdx = 0, qCorrect = 0, qAnswered = false;
+function renderQuiz(){
+  var q = QUIZ[qIdx];
+  $("quizQ").textContent = "Q" + (qIdx+1) + ". " + q[0];
+  $("quizFeed").textContent = ""; $("quizFeed").className = "";
+  $("quizTrue").classList.remove("sel-true"); $("quizFalse").classList.remove("sel-false");
+  $("quizScore").textContent = "Question " + (qIdx+1) + " of 6 · " + qCorrect + " correct";
+  $("quizNext").style.display = "none";
+  $("quizBest").textContent = S.quizBest === null ? "Best so far: —" : "Best so far: " + S.quizBest + " / 6";
+  qAnswered = false;
+}
+function answerQuiz(val){
+  if(qAnswered) return;
+  qAnswered = true;
+  var q = QUIZ[qIdx], ok = (val === q[1]);
+  if(ok) qCorrect++;
+  (val ? $("quizTrue") : $("quizFalse")).classList.add(val ? "sel-true" : "sel-false");
+  var f = $("quizFeed");
+  f.textContent = (ok ? "Right. " : "Not quite. ") + q[2];
+  f.className = ok ? "good" : "bad";
+  $("quizScore").textContent = "Question " + (qIdx+1) + " of 6 · " + qCorrect + " correct";
+  if(qIdx === QUIZ.length - 1){
+    if(S.quizBest === null || qCorrect > S.quizBest){ S.quizBest = qCorrect; save(); }
